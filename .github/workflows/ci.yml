@@ -41,5 +41,5 @@ jobs:
       - name: Publish Docker image
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          docker tag el-rancho-api ghcr.io/roggersomarortega-prog/el-rancho-cloud-api:latest
+                    docker tag el-rancho-api ghcr.io/roggersomarortega-prog/el-rancho-cloud-api:latest
           docker push ghcr.io/roggersomarortega-prog/el-rancho-cloud-api:latest
