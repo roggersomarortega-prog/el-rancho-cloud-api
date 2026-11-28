@@ -23,7 +23,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -36,10 +36,11 @@ jobs:
 
       - name: Login to GitHub Container Registry
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Publish Docker image
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-                    docker tag el-rancho-api ghcr.io/roggersomarortega-prog/el-rancho-cloud-api:latest
-          docker push ghcr.io/roggersomarortega-prog/el-rancho-cloud-api:latest
+          docker tag el-rancho-api ghcr.io/${{ github.repository }}:latest
+          docker push ghcr.io/${{ github.repository }}:latest
